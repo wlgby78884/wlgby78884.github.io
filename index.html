@@ -2707,7 +2707,7 @@ function catHTML(text){return escapeHTML(text).replace(/・/g,"・<wbr>").replac
 function fitOneLineTitles(root){
 var scope=root||document;
 scope.querySelectorAll(".work-title,.detail-title,.side-item .s-title,.work-cat,.detail-cat").forEach(function(el){
-el.style.fontSize="";
+el.style.fontSize="";el.style.whiteSpace="";
 var w=el.clientWidth;
 if(!w)return;
 /* カテゴリ行は文字数が多いので、タイトルより少し小さくまで詰められるようにする */
@@ -2721,6 +2721,8 @@ if(next>=fs)next=fs-0.5;
 el.style.fontSize=next+"px";
 guard++;
 }
+/* それでも収まらない長いタイトルは、はみ出させず文節で折り返す */
+if(el.scrollWidth>w){el.style.whiteSpace="normal";}
 });
 }
 var fitResizeTimer=null;
