@@ -2832,7 +2832,7 @@ function catHTML(text){return escapeHTML(text).replace(/・/g,"・<wbr>").replac
    （ビューが表示されるたびに showView から呼び直される）。 */
 function fitOneLineTitles(root){
 var scope=root||document;
-scope.querySelectorAll(".work-title,.detail-title,.side-item .s-title,.work-cat,.detail-cat").forEach(function(el){
+scope.querySelectorAll(".work-title,.side-item .s-title,.work-cat").forEach(function(el){
 el.style.fontSize="";el.style.whiteSpace="";el.style.display="";el.style.webkitLineClamp="";el.style.webkitBoxOrient="";el.style.overflow="";
 var w=el.clientWidth;
 if(!w)return;
@@ -2870,7 +2870,7 @@ return FALLBACK_DURATIONS[n%FALLBACK_DURATIONS.length];
 function thumbHTML(work,extraClass){
 const dur=durationFor(work);
 const badge=dur?`<span class="duration-badge">${dur}</span>`:"";
-if(work.img){return `<div class="thumb ${extraClass||""}" style="padding:0;background:#000"><img src="${work.img}" alt="${work.title}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block" />${badge}</div>`;}
+if(work.img){return `<div class="thumb ${extraClass||""}" style="padding:0;background:#000"><img src="${work.img}" alt="${work.title}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;display:block" />${badge}</div>`;}
 return `<div class="thumb ${extraClass||""}" style="background:${work.bg}"><div class="t-main">${work.main.replace(/\n/g,"<br>")}</div><div class="t-sub">${work.sub}</div><span class="sample-badge">サンプル</span>${badge}</div>`;
 }
 /* ---------- 再生メタ（▷○万　○か月前） ----------
@@ -3377,5 +3377,13 @@ navigator.clipboard.writeText(EMAIL).then(done,fallback);
 #view-profile .profile-head h3{font-size:19px}
 }
 </style>
+<style>
+/* 詳細表示：画像全体を切らずに見せる／タイトルは切らずに折り返す */
+.detail-thumb{aspect-ratio:16/9;background:#000}
+.detail-thumb img{object-fit:contain!important}
+.detail-title{white-space:normal!important;display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;word-break:normal;overflow-wrap:break-word;line-height:1.5}
+.detail-cat{white-space:normal!important;display:inline-block!important;overflow:visible!important}
+</style>
+
 </body>
 </html>
