@@ -3385,5 +3385,15 @@ navigator.clipboard.writeText(EMAIL).then(done,fallback);
 .detail-cat{white-space:normal!important;display:inline-block!important;overflow:visible!important}
 </style>
 
+<style>
+/* 詳細モーダル：横にはみ出さず、画像全体とタイトル全文を見せる */
+.modal{max-width:min(1060px,100%)}
+.modal-body>*{min-width:0}
+.detail-thumb{width:100%;max-width:100%;aspect-ratio:16/9;overflow:hidden}
+.detail-thumb img{width:100%!important;height:100%!important;max-width:100%;object-fit:contain!important;display:block}
+.detail-title,.detail-cat{white-space:normal!important;overflow:visible!important;max-width:100%;overflow-wrap:anywhere}
+.work-title{white-space:normal!important;display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;max-width:100%;overflow-wrap:anywhere}
+.work-cat{white-space:normal!important;overflow:visible!important;max-width:100%;overflow-wrap:anywhere}
+</style>
 </body>
 </html>
